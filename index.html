@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030611">
+  <meta name="description" content="A small reminder from the Pale Blue Dot: your time here matters.">
+  <title>Pale Blue Dot — Make Your Time Count</title>
+  <style>
+    :root { color-scheme: dark; --muted:#a9b4c8; --blue:#78bfff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:#f4f7ff; background:#030611;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x:hidden;
+    }
+    #stars, #stars2 { position:fixed; inset:0; pointer-events:none; z-index:-2; }
+    #stars { background-image:
+      radial-gradient(1px 1px at 8% 17%, #fff 99%, transparent),
+      radial-gradient(1px 1px at 22% 71%, #b9d9ff 99%, transparent),
+      radial-gradient(2px 2px at 38% 32%, #fff 99%, transparent),
+      radial-gradient(1px 1px at 57% 12%, #fff 99%, transparent),
+      radial-gradient(1px 1px at 76% 63%, #c8e4ff 99%, transparent),
+      radial-gradient(2px 2px at 91% 26%, #fff 99%, transparent),
+      radial-gradient(1px 1px at 68% 87%, #fff 99%, transparent);
+      background-size: 370px 300px; opacity:.75; animation: drift 100s linear infinite; }
+    #stars2 { z-index:-1; background-image: radial-gradient(1px 1px at 15% 40%, #fff 99%, transparent), radial-gradient(1px 1px at 82% 20%, #fff 99%, transparent), radial-gradient(1px 1px at 48% 83%, #9ecbff 99%, transparent); background-size:260px 240px; opacity:.45; }
+    @keyframes drift { to { transform:translateY(-300px); } }
+    .nav { position:absolute; top:0; left:0; width:100%; padding:25px 7vw; display:flex; justify-content:space-between; align-items:center; letter-spacing:.16em; font-size:.72rem; color:#b9c5d9; }
+    .brand { color:#eef5ff; font-weight:700; }
+    .nav a { color:inherit; text-decoration:none; }
+    .hero { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:110px 22px 70px; position:relative; }
+    .eyebrow { color:#8ebeff; text-transform:uppercase; letter-spacing:.34em; font-size:.68rem; margin-bottom:25px; }
+    h1 { font-size:clamp(3.2rem, 10vw, 8.8rem); line-height:.92; letter-spacing:-.075em; font-weight:500; margin:0; text-shadow:0 0 55px #4b9cff35; }
+    h1 span { display:block; color:#a9d5ff; }
+    .subtitle { max-width:600px; color:#aebbd0; font-size:clamp(1rem,2vw,1.22rem); line-height:1.8; margin:30px auto 0; }
+    .dot-stage { width:min(72vw,520px); aspect-ratio:1; position:relative; margin:42px auto 10px; display:grid; place-items:center; }
+    .halo { position:absolute; width:82%; height:82%; border-radius:50%; background:radial-gradient(circle, #286ab522 0%, #0c234018 42%, transparent 70%); filter:blur(12px); }
+    .earth { width:9px; height:9px; border-radius:50%; background:#8bcfff; box-shadow:0 0 9px 3px #66baff, 0 0 35px 9px #277edc88, 0 0 100px 20px #1761b833; animation:pulse 4s ease-in-out infinite; }
+    .orbit { position:absolute; width:65%; height:65%; border:1px solid #9bcaff13; border-radius:50%; }
+    .orbit:after { content:""; position:absolute; width:3px; height:3px; top:15%; left:17%; border-radius:50%; background:#d8eaff; box-shadow:0 0 10px #fff; }
+    @keyframes pulse { 50% { box-shadow:0 0 13px 5px #66baff, 0 0 48px 15px #277edc88, 0 0 120px 28px #1761b833; } }
+    .scroll { margin-top:28px; color:#77869e; text-transform:uppercase; letter-spacing:.22em; font-size:.62rem; }
+    section { width:min(900px, 88vw); margin:0 auto; padding:110px 0; }
+    .section-label { color:#83baff; text-transform:uppercase; letter-spacing:.25em; font-size:.68rem; margin-bottom:22px; }
+    h2 { font-size:clamp(2rem,5vw,4rem); letter-spacing:-.05em; font-weight:450; line-height:1.08; margin:0 0 30px; }
+    .quote { font-family: Georgia, "Times New Roman", serif; font-size:clamp(1.35rem,3vw,2rem); line-height:1.65; color:#e6edf8; }
+    .quote em { color:#9bcfff; font-style:normal; }
+    .attribution { margin-top:28px; color:#8798b1; font-size:.85rem; letter-spacing:.08em; }
+    .rule { height:1px; width:100%; background:linear-gradient(90deg,transparent,#8bbcff55,transparent); }
+    .thoughts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:42px; }
+    .thought { border:1px solid #8bbcff24; background:linear-gradient(145deg,#101b2d99,#080d19aa); border-radius:18px; padding:26px; min-height:150px; }
+    .thought b { display:block; color:#c9e3ff; font-size:1.08rem; margin-bottom:10px; font-weight:600; }
+    .thought p { color:#9eacc1; line-height:1.7; margin:0; font-size:.95rem; }
+    .closing { text-align:center; padding-bottom:130px; }
+    .closing h2 { max-width:720px; margin:0 auto 24px; }
+    .closing p { color:#a8b6ca; line-height:1.8; max-width:590px; margin:0 auto; }
+    .button { display:inline-block; margin-top:34px; padding:14px 24px; border:1px solid #91c6ff88; border-radius:99px; color:#eaf5ff; text-decoration:none; font-size:.82rem; letter-spacing:.08em; transition:.25s; }
+    .button:hover { background:#8bc4ff18; transform:translateY(-2px); }
+    footer { text-align:center; color:#687991; font-size:.72rem; letter-spacing:.12em; padding:28px 15px 38px; border-top:1px solid #8bbcff16; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .9s ease, transform .9s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media(max-width:620px) { .nav { padding:20px 6vw; } .nav .right { display:none; } section { padding:82px 0; } .thoughts { grid-template-columns:1fr; } .dot-stage { margin-top:25px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; transition:none!important; } .reveal { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <div id="stars"></div><div id="stars2"></div>
+  <nav class="nav"><a class="brand" href="#">PALE BLUE DOT</a><span class="right">A MOMENT OF PERSPECTIVE</span></nav>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">A little perspective</div>
+      <h1>PALE <span>BLUE DOT.</span></h1>
+      <p class="subtitle">In a universe beyond our imagination, this is our home. This is where our brief, extraordinary story happens.</p>
+      <div class="dot-stage" aria-label="A tiny blue dot representing Earth in the vastness of space">
+        <div class="halo"></div><div class="orbit"></div><div class="earth"></div>
+      </div>
+      <div class="scroll">Scroll · Take a moment</div>
+    </header>
+
+    <section class="reveal">
+      <div class="section-label">The thought</div>
+      <h2>Everything you know is here.</h2>
+      <p class="quote">“Somewhere in this endless universe, there is a tiny blue dot. That's where every dream you've ever had lives. Every person you've loved, every mistake you've made, every opportunity you've missed, and every possibility still waiting for you.<br><br>
+      You are here for a limited time. <em>Don't waste it living someone else's life.</em> Make your little corner of the universe meaningful.”</p>
+      <div class="attribution">— An original reflection inspired by Carl Sagan's Pale Blue Dot</div>
+    </section>
+
+    <div class="rule"></div>
+    <section class="reveal">
+      <div class="section-label">Remember this</div>
+      <h2>Let the universe put things in perspective.</h2>
+      <div class="thoughts">
+        <article class="thought"><b>Your problems are not the whole universe.</b><p>Take a breath. A difficult chapter is still only one chapter in your story.</p></article>
+        <article class="thought"><b>Your time is your most precious resource.</b><p>Spend it on people, work and experiences that genuinely matter.</p></article>
+        <article class="thought"><b>Stop measuring your life against others.</b><p>Everyone is moving through a different story. Focus on the one you can shape.</p></article>
+        <article class="thought"><b>Do something meaningful today.</b><p>You don't need to change the world in one day. Just make today count.</p></article>
+      </div>
+    </section>
+
+    <section class="closing reveal">
+      <div class="section-label">Your reminder</div>
+      <h2>One small dot. One precious life. Make it count.</h2>
+      <p>Look up at the stars when life feels overwhelming. Remember how rare this moment is. You are here, right now, with time still to use and a future still to shape.</p>
+      <a class="button" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">RETURN TO THE DOT ↑</a>
+    </section>
+  </main>
+  <footer>OUR HOME. OUR MOMENT. OUR RESPONSIBILITY.</footer>
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
