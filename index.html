@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A personal newspaper reading dashboard. Open official e-paper editions in one place.">
+  <title>Daily Press — Newspaper Reader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daily Press home">
+        <span class="brand-mark">DP</span>
+        <span><strong>Daily Press</strong><small>YOUR PERSONAL NEWS DESK</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="today" class="date-chip"></span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">THE MORNING EDITION</p>
+          <h1>Your newspapers.<br><em>One reading room.</em></h1>
+          <p class="intro">Choose a publication to open its latest available e-paper. Where a publisher permits embedding, it will appear here; otherwise, open the publisher's reader in a new tab.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><span>NEWS</span><b>01</b><i>THE DAILY<br>EDITION</i></div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="papersHeading">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR LIBRARY</p><h2 id="papersHeading">Select a newspaper</h2></div>
+          <span class="edition-tag"><span class="live-dot"></span> Publisher editions</span>
+        </div>
+        <div id="paperGrid" class="paper-grid">
+          <button class="paper-card selected" data-paper="ahmedabad" type="button">
+            <span class="paper-language">ENGLISH · AHMEDABAD</span><span class="paper-name">Ahmedabad<br>Mirror</span><span class="paper-bottom">Read e-paper <b>↗</b></span>
+          </button>
+          <button class="paper-card" data-paper="divya" type="button">
+            <span class="paper-language">GUJARATI</span><span class="paper-name">દિવ્ય ભાસ્કર</span><span class="paper-bottom">Read e-paper <b>↗</b></span>
+          </button>
+          <button class="paper-card" data-paper="gujarat" type="button">
+            <span class="paper-language">GUJARATI</span><span class="paper-name">ગુજરાત<br>સમાચાર</span><span class="paper-bottom">Read e-paper <b>↗</b></span>
+          </button>
+          <button class="paper-card" data-paper="indian" type="button">
+            <span class="paper-language">ENGLISH</span><span class="paper-name">The Indian<br>Express</span><span class="paper-bottom">Read e-paper <b>↗</b></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="reader-section" aria-labelledby="readerTitle">
+        <div class="reader-heading">
+          <div><p class="eyebrow">NOW READING</p><h2 id="readerTitle">Ahmedabad Mirror</h2><p id="readerDescription" class="reader-subtitle">Latest available Ahmedabad edition</p></div>
+          <div class="reader-actions">
+            <button id="openExternal" class="button button-primary" type="button">Open publisher reader <span>↗</span></button>
+            <button id="reloadFrame" class="button button-quiet" type="button" title="Reload reader">↻</button>
+          </div>
+        </div>
+
+        <div class="reader-notice" id="readerNotice">
+          <span class="notice-icon">ⓘ</span>
+          <p><strong>Publisher access varies.</strong> Some newspaper websites block display inside other websites or require sign-in/subscription. If the reader below stays blank, use “Open publisher reader”. This portal does not download, store, or redistribute newspaper PDFs.</p>
+        </div>
+
+        <div class="viewer-wrap">
+          <div class="viewer-toolbar"><span><i class="live-dot"></i> PUBLISHER VIEWER</span><span id="viewerStatus">Loading selected edition…</span></div>
+          <div class="viewer" id="viewer">
+            <div class="viewer-placeholder">
+              <div class="placeholder-icon">▤</div>
+              <h3>Opening the newspaper</h3>
+              <p>If the publisher allows embedding, its e-paper will appear here.</p>
+              <button class="button button-primary" id="placeholderOpen" type="button">Open in a new tab ↗</button>
+            </div>
+            <iframe id="paperFrame" title="Newspaper e-paper viewer" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="small-note">For the best reading experience on mobile, rotate your phone to landscape or open the publisher reader full-screen.</p>
+      </section>
+
+      <footer>
+        <span>DAILY PRESS <b>·</b> A PERSONAL READING DASHBOARD</span>
+        <span>Newspaper content belongs to its respective publishers.</span>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
